@@ -1,13 +1,11 @@
+# The docs moved to https://castle.dev.br/SimuLancer/docs/python/: this site only redirects there.
 name: Deploy docs
 
 on:
   push:
     branches: [main]
     paths:
-      - "docs/**"
-      - "src/**"
-      - "mkdocs.yml"
-      - "uv.lock"
+      - "redirects/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -25,16 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-        with:
-          python-version: "3.12"
-          enable-cache: true
-      - run: uv sync --frozen --group docs
-      - run: uv run --frozen mkdocs build --strict
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: redirects
 
   deploy:
     needs: build
